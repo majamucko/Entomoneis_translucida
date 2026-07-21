@@ -1,0 +1,15 @@
+#NEXUS
+
+begin mrbayes;
+execute March2026_Entomoneis_rbcL_ALIGNED_103seqs.nex;
+charset rbcL = 1-1429;
+partition mymodels = 1: rbcL;
+set partition=mymodels;
+lset applyto=(1) nst=6 rates=Invgamma;
+unlink shape=(all) tratio=(all) revmat=(all) statefreq=(all) pinvar=(all);
+prset applyto=(all) ratepr=variable;
+showmodel;
+mcmc ngen=50000000 printfreq=1000 samplefreq=1000 starttree=random nchains=8 savebrlens=yes nruns=2;
+sump relburnin=yes;
+sumt relburnin=yes;
+end;

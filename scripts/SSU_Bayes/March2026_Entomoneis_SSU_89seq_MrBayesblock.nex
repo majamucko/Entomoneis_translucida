@@ -1,0 +1,10 @@
+#NEXUS
+
+begin mrbayes;
+set autoclose=yes nowarn=yes;
+execute March2026_Entomoneis_aligned_89seq_SSU_masked_U-T.nex;
+lset nst=6 rates=gamma;
+mcmc ngen=100000000 printfreq=1000 samplefreq=1000 nchains=8 nruns=2 temp=2.0 savebrlens=yes;
+sump relburnin=yes;
+sumt relburnin=yes;
+end;

@@ -1,0 +1,39 @@
+#NEXUS
+
+begin mrbayes;
+    [The following line is useful for automatic execution with no
+     warnings issued before files are overwritten and automatic
+     termination of chains after the prespecified number of generations.]
+    set autoclose=yes nowarn=yes;
+
+[Read in a data file with protein-coding sequences]
+    execute March2026_Entomoneis_105seqs_concatenated.nex;
+
+[define character sets for partition]
+charset rbcL = 1-1429;
+charset psbC = 1430-2524;
+charset SSU = 2525-4042;
+
+[create partition scheme that will include all charsets from above]
+partition mymodels = 3: rbcL, psbC, SSU;
+
+[set the partition with the above name]
+set partition=mymodels;
+
+[the above step will change any model setting already in place so the model will need to be reassigned]
+lset applyto=(1) nst=6 rates=Invgamma;
+lset applyto=(2) nst=6 rates=Invgamma;
+lset applyto=(3) nst=2 rates=gamma;
+
+[unlink parameters across partitions so that each charset has its own estimates]
+unlink shape=(all) tratio=(all) revmat=(all) statefreq=(all) pinvar=(all);
+prset applyto=(all) ratepr=variable;
+
+[display the set model, make sure all parameters you want to unlink are there]
+showmodel;
+
+mcmc ngen=75000000 printfreq=1000 samplefreq=1000 starttree=random nchains=8 savebrlens=yes nruns=2;
+sump relburnin=yes;
+sumt relburnin=yes;
+
+end;
